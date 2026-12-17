@@ -13,7 +13,7 @@ while True:
     prompt = input("> ")
     print()
 
-    if prompt == "/quite":
+    if prompt == "/quit":
         break
 
     messages.append({"role": "user", "content": prompt})
