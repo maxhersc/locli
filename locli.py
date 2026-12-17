@@ -1,6 +1,20 @@
 import ollama
 MODEL = "qwen3.5:0.8b"
+messages = []
 
 print("locli")
-prompt = input("> ")
 
+while True:
+    prompt = input("> ")
+
+    if prompt == "/quite":
+        break
+
+    messages.append({"role": "user", "content": prompt})
+
+    response = ollama.chat(model=MODEL, messages=messages, think=False)
+
+    reply = response.message.content
+    print(reply)
+
+    messages.append({"role": "assistant", "content": reply})
