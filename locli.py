@@ -6,6 +6,8 @@ print("╭" + "-" * 80 + "╮")
 print(f"| {'LoCLI' + " " * 55 + 'type /quit to exit'} |")
 print(f"| {'Model: ' + MODEL:<78} |")
 print("╰" + "-" * 80 + "╯")
+print()
+print()
 
 while True:
     prompt = input("> ")
