@@ -7,10 +7,11 @@ print(f"| {'LoCLI' + " " * 55 + 'type /quit to exit'} |")
 print(f"| {'Model: ' + MODEL:<78} |")
 print("╰" + "-" * 80 + "╯")
 print()
-print()
 
 while True:
+    print()
     prompt = input("> ")
+    print()
 
     if prompt == "/quite":
         break
