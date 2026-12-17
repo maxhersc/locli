@@ -2,7 +2,10 @@ import ollama
 MODEL = "qwen3.5:0.8b"
 messages = []
 
-print("locli")
+print("╭" + "-" * 80 + "╮")
+print(f"| {'LoCLI' + " " * 55 + 'type /quit to exit'} |")
+print(f"| {'Model: ' + MODEL:<78} |")
+print("╰" + "-" * 80 + "╯")
 
 while True:
     prompt = input("> ")
