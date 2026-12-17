@@ -1,6 +1,29 @@
 import ollama
+import subprocess
+
 MODEL = "qwen3.5:0.8b"
-messages = []
+messages = [
+    {
+        "role": "system",
+        "content": "You are LoCLI, running on the user's mac. If the user asks you to open calculator, notes, or safari, you must use the open_app tool. Do not say you cannot open apps. Do not start by saying that you can do this, only say so if asked"
+    }
+]
+
+def open_app(app: str) -> str:
+    """open an app on the user's computer
+    
+    Args:
+        app: just the exact app name, like Calculator, or Notes.
+    """
+
+    allowed_apps = ["Calculator", "Notes", "Safari"]
+
+    if app not in allowed_apps:
+        return f"{app} is not in the list of allowed apps"
+    
+    subprocess.run(["open", "-a", app])
+    return f"Opened {app}"
+
 
 print("╭" + "-" * 80 + "╮")
 print(f"| {'LoCLI' + " " * 55 + 'type /quit to exit'} |")
@@ -18,7 +41,31 @@ while True:
 
     messages.append({"role": "user", "content": prompt})
 
-    response = ollama.chat(model=MODEL, messages=messages, think=False)
+    response = ollama.chat(
+        model=MODEL,
+        messages=messages,
+            tools=[open_app],
+        think=False
+    )
+
+    if response.message.tool_calls:
+        messages.append(response.message)
+
+        call = response.message.tool_calls[0]
+        result = open_app(**call.function.arguments)
+
+        messages.append({
+            "role": "tool",
+            "tool_name": call.function.name,
+            "content": result
+        })
+
+        response = ollama.chat(
+            model=MODEL,
+            messages=messages,
+                tools=[open_app],
+            think=False
+        )
 
     reply = response.message.content
     print(reply)
