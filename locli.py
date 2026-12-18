@@ -36,6 +36,7 @@ while True:
     prompt = input("> ")
     print()
 
+    ##slash commands
     if prompt == "/quit":
         break
 
@@ -44,9 +45,15 @@ while True:
         print("New conversation")
         continue
 
+    if prompt == "/model":
+        for model in ollama.list().models:
+            print(model.model)
+        continue
+
     if prompt == "/help":
         print("/quit -- close LoCLI")
         print("/new -- start a new conversation")
+        print("/model -- shows available models")
         continue
 
     messages.append({"role": "user", "content": prompt})
