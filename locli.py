@@ -5,7 +5,7 @@ MODEL = "qwen3.5:0.8b"
 messages = [
     {
         "role": "system",
-        "content": "You are LoCLI, running on the user's mac. If the user asks you to open calculator, notes, or safari, you must use the open_app tool. Do not say you cannot open apps. Do not start by saying that you can do this, only say so if asked"
+        "content": "You are LoCLI, running on the user's mac. If the user asks you to open calculator, notes, or safari, you must use the open_app tool. Do not say you cannot open apps. If the user asks you to change or switch the model,use the change_model tool. Do not start by saying that you can use these tools, only say so if asked"
     }
 ]
 
@@ -23,6 +23,22 @@ def open_app(app: str) -> str:
     
     subprocess.run(["open", "-a", app])
     return f"Opened {app}"
+
+def change_model(model_name: str) -> str:
+    """Change the model LoCLI is using
+    Args:
+    model_name: The exact model name, like qwen3.5:0.8b.
+    """
+    global MODEL
+
+    installed_models = [model.model for model in ollama.list().models]
+
+    if model_name not in installed_models:
+        return f"{model_name} is not installed"
+
+    MODEL = model_name
+    return f"Changed model to {MODEL}."
+ 
 
 
 print("╭" + "-" * 80 + "╮")
@@ -61,7 +77,7 @@ while True:
     response = ollama.chat(
         model=MODEL,
         messages=messages,
-            tools=[open_app],
+            tools=[open_app, change_model],
         think=False
     )
 
@@ -69,7 +85,12 @@ while True:
         messages.append(response.message)
 
         call = response.message.tool_calls[0]
-        result = open_app(**call.function.arguments)
+        if call.function.name == "open_app":
+            result = open_app(**call.function.arguments)
+        elif call.function.name == "change_model":
+            result = change_model(**call.function.arguments)
+        else:
+            result = "unknown tool"
 
         messages.append({
             "role": "tool",
