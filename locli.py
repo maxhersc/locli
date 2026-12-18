@@ -26,7 +26,7 @@ def open_app(app: str) -> str:
 
 
 print("╭" + "-" * 80 + "╮")
-print(f"| {'LoCLI' + " " * 55 + 'type /quit to exit'} |")
+print(f"| {'LoCLI' + " " * 44 + 'type /help for slash commands'} |")
 print(f"| {'Model: ' + MODEL:<78} |")
 print("╰" + "-" * 80 + "╯")
 print()
@@ -38,6 +38,16 @@ while True:
 
     if prompt == "/quit":
         break
+
+    if prompt == "/new":
+        messages = messages[:1]
+        print("New conversation")
+        continue
+
+    if prompt == "/help":
+        print("/quit -- close LoCLI")
+        print("/new -- start a new conversation")
+        continue
 
     messages.append({"role": "user", "content": prompt})
 
