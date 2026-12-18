@@ -4,11 +4,13 @@ import subprocess
 MODEL = "qwen3.5:0.8b"
 messages = [
     {
+        #system prompt
         "role": "system",
         "content": "You are LoCLI, running on the user's mac. If the user asks you to open calculator, notes, or safari, you must use the open_app tool. Do not say you cannot open apps. If the user asks you to change or switch the model,use the change_model tool. Do not start by saying that you can use these tools, only say so if asked, you don't need to tell the user about the tools, just about your capabilities through the tools, so don't mention the tools themselves."
     }
 ]
 
+#app opening tool
 def open_app(app: str) -> str:
     """open an app on the user's computer
     
@@ -24,6 +26,7 @@ def open_app(app: str) -> str:
     subprocess.run(["open", "-a", app])
     return f"Opened {app}"
 
+#model changing tool
 def change_model(model_name: str) -> str:
     """Change the model LoCLI is using
     Args:
@@ -38,9 +41,8 @@ def change_model(model_name: str) -> str:
 
     MODEL = model_name
     return f"Changed model to {MODEL}."
- 
 
-
+#the box at the top
 print("╭" + "-" * 80 + "╮")
 print(f"| {'LoCLI' + " " * 44 + 'type /help for slash commands'} |")
 print(f"| {'Model: ' + MODEL:<78} |")
